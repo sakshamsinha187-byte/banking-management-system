@@ -1,3 +1,30 @@
 modules = ["java-graalvm22.3"]
 [agent]
 expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Banking App"
+
+[[workflows.workflow]]
+name = "Banking App"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd src && java BankingManagementSystem"
+
+[workflows.workflow.metadata]
+outputType = "vnc"
+
+[nix]
+channel = "stable-25_05"
+packages = ["fontconfig", "dejavu_fonts", "liberation_ttf"]
